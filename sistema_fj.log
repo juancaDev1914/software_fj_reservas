@@ -1,0 +1,156 @@
+2026-12-05 07:15:27 | INFO    | =================================================================
+2026-12-05 07:15:27 | INFO    | INICIO DE SIMULACIÓN AUTOMÁTICA (12 OPERACIONES - SOFTWARE FJ)
+2026-12-05 07:15:27 | INFO    | =================================================================
+2026-12-05 07:15:27 | INFO    | Ejecutando -> Op 1 - Registro válido cliente CLI-01
+2026-12-05 07:15:27 | INFO    | Cliente registrado exitosamente: Cliente [CLI-01] Laura Gómez | laura.gomez@softwarefj.com | Tel: 3104567890
+2026-12-05 07:15:27 | INFO    | Ejecutando -> Op 2 - Registro válido cliente CLI-02
+2026-12-05 07:15:27 | INFO    | Cliente registrado exitosamente: Cliente [CLI-02] Carlos Ramírez | carlos.ramirez@empresa.co | Tel: 3209876543
+2026-12-05 07:15:27 | INFO    | Ejecutando -> Op 3 - Error controlado: cliente con correo sin @ y teléfono inválido
+2026-12-05 07:15:27 | ERROR   | Error al registrar cliente 'CLI-03': [ERR_DATO_INVALIDO] El correo electrónico 'pedro.perez.sinarroba.com' no tiene un formato válido.
+2026-12-05 07:15:27 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] El correo electrónico 'pedro.perez.sinarroba.com' no tiene un formato válido.
+2026-12-05 07:15:27 | INFO    | Ejecutando -> Op 4 - Registro válido servicio sala SRV-01
+2026-12-05 07:15:27 | INFO    | Servicio agregado exitosamente: ReservaSala [SRV-01] Sala Innovación Norte | $85,000/hora | Capacidad: 20 personas | Disponible
+2026-12-05 07:15:27 | INFO    | Ejecutando -> Op 5 - Registro válido servicio alquiler equipos SRV-02
+2026-12-05 07:15:27 | INFO    | Servicio agregado exitosamente: AlquilerEquipo [SRV-02] Workstation Pro i9 | $120,000/día | Unidades: 3 (Seguro: $15,000) | Disponible
+2026-12-05 07:15:27 | INFO    | Ejecutando -> Op 6 - Registro válido servicio asesoría SRV-03
+2026-12-05 07:15:27 | INFO    | Servicio agregado exitosamente: AsesoriaEspecializada [SRV-03] Arquitectura Cloud & DevOps | $150,000/hora | Especialidad: Cloud Computing | Disponible
+2026-12-05 07:15:27 | INFO    | Ejecutando -> Op 7 - Error controlado: servicio con tarifa negativa
+2026-12-05 07:15:27 | ERROR   | Error al agregar servicio 'SRV-04': [ERR_DATO_INVALIDO] La tarifa base debe ser mayor que cero (recibido: -50000.0).
+2026-12-05 07:15:27 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] La tarifa base debe ser mayor que cero (recibido: -50000.0).
+2026-12-05 07:15:27 | INFO    | Ejecutando -> Op 8 - Reserva exitosa de sala SRV-01 por 6 horas con 10% descuento (RES-101)
+2026-12-05 07:15:27 | INFO    | Reserva confirmada exitosamente: Reserva [RES-101] Cliente: CLI-01 | Servicio: SRV-01 | Duración: 6 hora(s) | Total: $491,589.00 | Estado: CONFIRMADA
+2026-12-05 07:15:27 | INFO    | Ejecutando -> Op 9 - Error controlado: reservar sala SRV-01 ya ocupada
+2026-12-05 07:15:27 | ERROR   | Error al crear/confirmar reserva 'RES-102': [ERR_SERVICIO_NO_DISPONIBLE] El servicio 'SRV-01 - Sala Innovación Norte' no se encuentra disponible.
+2026-12-05 07:15:27 | INFO    | Excepción controlada correctamente en simulación (ServicioNoDisponibleError): [ERR_SERVICIO_NO_DISPONIBLE] El servicio 'SRV-01 - Sala Innovación Norte' no se encuentra disponible.
+2026-12-05 07:15:27 | INFO    | Ejecutando -> Op 10 - Error controlado: asesoría SRV-03 por 1 hora (mínimo 2 horas)
+2026-12-05 07:15:27 | ERROR   | Error al crear/confirmar reserva 'RES-103': [ERR_DATO_INVALIDO] La asesoría especializada requiere un mínimo de 2 horas (recibido: 1).
+2026-12-05 07:15:27 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] La asesoría especializada requiere un mínimo de 2 horas (recibido: 1).
+2026-12-05 07:15:27 | INFO    | Ejecutando -> Op 11 - Error controlado encadenado: reserva con descuento del 150%
+2026-12-05 07:15:27 | ERROR   | Error al crear/confirmar reserva 'RES-104': [ERR_CALCULO_INCONSISTENTE] Inconsistencia financiera al calcular el costo de 'SRV-02': El descuento debe estar entre 0% y 100% (recibido: 150.0%). | Causa original: El descuento debe estar entre 0% y 100% (recibido: 150.0%).
+2026-12-05 07:15:27 | INFO    | Excepción controlada correctamente en simulación (CalculoInconsistenteError): [ERR_CALCULO_INCONSISTENTE] Inconsistencia financiera al calcular el costo de 'SRV-02': El descuento debe estar entre 0% y 100% (recibido: 150.0%).
+2026-12-05 07:15:27 | INFO    | Ejecutando -> Op 12 - Reserva exitosa de asesoría (RES-105) y posterior cancelación
+2026-12-05 07:15:27 | INFO    | Reserva confirmada exitosamente: Reserva [RES-105] Cliente: CLI-02 | Servicio: SRV-03 | Duración: 3 hora(s) | Total: $508,725.00 | Estado: CONFIRMADA
+2026-12-05 07:15:27 | INFO    | Reserva cancelada exitosamente: Reserva [RES-105] Cliente: CLI-02 | Servicio: SRV-03 | Duración: 3 hora(s) | Total: $508,725.00 | Estado: CANCELADA (Servicio SRV-03 liberado)
+2026-12-05 07:15:27 | INFO    | =================================================================
+2026-12-05 07:15:27 | INFO    | FIN DE SIMULACIÓN | Exitosas: 7 | Errores controlados: 5
+2026-12-05 07:15:27 | INFO    | =================================================================
+2026-12-05 07:15:53 | INFO    | Aplicación gráfica Software FJ iniciada correctamente.
+2026-12-05 07:16:16 | INFO    | =================================================================
+2026-12-05 07:16:16 | INFO    | INICIO DE SIMULACIÓN AUTOMÁTICA (12 OPERACIONES - SOFTWARE FJ)
+2026-12-05 07:16:16 | INFO    | =================================================================
+2026-12-05 07:16:16 | INFO    | Ejecutando -> Op 1 - Registro válido cliente CLI-01
+2026-12-05 07:16:16 | INFO    | Cliente registrado exitosamente: Cliente [CLI-01] Laura Gómez | laura.gomez@softwarefj.com | Tel: 3104567890
+2026-12-05 07:16:16 | INFO    | Ejecutando -> Op 2 - Registro válido cliente CLI-02
+2026-12-05 07:16:16 | INFO    | Cliente registrado exitosamente: Cliente [CLI-02] Carlos Ramírez | carlos.ramirez@empresa.co | Tel: 3209876543
+2026-12-05 07:16:16 | INFO    | Ejecutando -> Op 3 - Error controlado: cliente con correo sin @ y teléfono inválido
+2026-12-05 07:16:16 | ERROR   | Error al registrar cliente 'CLI-03': [ERR_DATO_INVALIDO] El correo electrónico 'pedro.perez.sinarroba.com' no tiene un formato válido.
+2026-12-05 07:16:16 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] El correo electrónico 'pedro.perez.sinarroba.com' no tiene un formato válido.
+2026-12-05 07:16:16 | INFO    | Ejecutando -> Op 4 - Registro válido servicio sala SRV-01
+2026-12-05 07:16:16 | INFO    | Servicio agregado exitosamente: ReservaSala [SRV-01] Sala Innovación Norte | $85,000/hora | Capacidad: 20 personas | Disponible
+2026-12-05 07:16:16 | INFO    | Ejecutando -> Op 5 - Registro válido servicio alquiler equipos SRV-02
+2026-12-05 07:16:16 | INFO    | Servicio agregado exitosamente: AlquilerEquipo [SRV-02] Workstation Pro i9 | $120,000/día | Unidades: 3 (Seguro: $15,000) | Disponible
+2026-12-05 07:16:16 | INFO    | Ejecutando -> Op 6 - Registro válido servicio asesoría SRV-03
+2026-12-05 07:16:16 | INFO    | Servicio agregado exitosamente: AsesoriaEspecializada [SRV-03] Arquitectura Cloud & DevOps | $150,000/hora | Especialidad: Cloud Computing | Disponible
+2026-12-05 07:16:16 | INFO    | Ejecutando -> Op 7 - Error controlado: servicio con tarifa negativa
+2026-12-05 07:16:16 | ERROR   | Error al agregar servicio 'SRV-04': [ERR_DATO_INVALIDO] La tarifa base debe ser mayor que cero (recibido: -50000.0).
+2026-12-05 07:16:16 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] La tarifa base debe ser mayor que cero (recibido: -50000.0).
+2026-12-05 07:16:16 | INFO    | Ejecutando -> Op 8 - Reserva exitosa de sala SRV-01 por 6 horas con 10% descuento (RES-101)
+2026-12-05 07:16:16 | INFO    | Reserva confirmada exitosamente: Reserva [RES-101] Cliente: CLI-01 | Servicio: SRV-01 | Duración: 6 hora(s) | Total: $491,589.00 | Estado: CONFIRMADA
+2026-12-05 07:16:16 | INFO    | Ejecutando -> Op 9 - Error controlado: reservar sala SRV-01 ya ocupada
+2026-12-05 07:16:16 | ERROR   | Error al crear/confirmar reserva 'RES-102': [ERR_SERVICIO_NO_DISPONIBLE] El servicio 'SRV-01 - Sala Innovación Norte' no se encuentra disponible.
+2026-12-05 07:16:16 | INFO    | Excepción controlada correctamente en simulación (ServicioNoDisponibleError): [ERR_SERVICIO_NO_DISPONIBLE] El servicio 'SRV-01 - Sala Innovación Norte' no se encuentra disponible.
+2026-12-05 07:16:16 | INFO    | Ejecutando -> Op 10 - Error controlado: asesoría SRV-03 por 1 hora (mínimo 2 horas)
+2026-12-05 07:16:17 | ERROR   | Error al crear/confirmar reserva 'RES-103': [ERR_DATO_INVALIDO] La asesoría especializada requiere un mínimo de 2 horas (recibido: 1).
+2026-12-05 07:16:17 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] La asesoría especializada requiere un mínimo de 2 horas (recibido: 1).
+2026-12-05 07:16:17 | INFO    | Ejecutando -> Op 11 - Error controlado encadenado: reserva con descuento del 150%
+2026-12-05 07:16:17 | ERROR   | Error al crear/confirmar reserva 'RES-104': [ERR_CALCULO_INCONSISTENTE] Inconsistencia financiera al calcular el costo de 'SRV-02': El descuento debe estar entre 0% y 100% (recibido: 150.0%). | Causa original: El descuento debe estar entre 0% y 100% (recibido: 150.0%).
+2026-12-05 07:16:17 | INFO    | Excepción controlada correctamente en simulación (CalculoInconsistenteError): [ERR_CALCULO_INCONSISTENTE] Inconsistencia financiera al calcular el costo de 'SRV-02': El descuento debe estar entre 0% y 100% (recibido: 150.0%).
+2026-12-05 07:16:17 | INFO    | Ejecutando -> Op 12 - Reserva exitosa de asesoría (RES-105) y posterior cancelación
+2026-12-05 07:16:17 | INFO    | Reserva confirmada exitosamente: Reserva [RES-105] Cliente: CLI-02 | Servicio: SRV-03 | Duración: 3 hora(s) | Total: $508,725.00 | Estado: CONFIRMADA
+2026-12-05 07:16:17 | INFO    | Reserva cancelada exitosamente: Reserva [RES-105] Cliente: CLI-02 | Servicio: SRV-03 | Duración: 3 hora(s) | Total: $508,725.00 | Estado: CANCELADA (Servicio SRV-03 liberado)
+2026-12-05 07:16:17 | INFO    | =================================================================
+2026-12-05 07:16:17 | INFO    | FIN DE SIMULACIÓN | Exitosas: 7 | Errores controlados: 5
+2026-12-05 07:16:17 | INFO    | =================================================================
+2026-12-05 07:16:28 | ERROR   | Error al crear/confirmar reserva 'RES-102': [ERR_DATO_INVALIDO] No existe un servicio con ID ''.
+2026-12-05 07:16:31 | ERROR   | Error al crear/confirmar reserva 'RES-103': [ERR_DATO_INVALIDO] No existe un servicio con ID ''.
+2026-12-05 07:16:39 | ERROR   | Error al crear/confirmar reserva 'RES-104': [ERR_DATO_INVALIDO] La duración debe ser un número entero (recibido: ''). | Causa original: invalid literal for int() with base 10: ''
+2026-12-05 07:16:50 | INFO    | Reserva confirmada exitosamente: Reserva [RES-106] Cliente: CLI-01 | Servicio: SRV-03 | Duración: 2 hora(s) | Total: $357,000.00 | Estado: CONFIRMADA
+2026-12-05 07:17:01 | INFO    | =================================================================
+2026-12-05 07:17:01 | INFO    | INICIO DE SIMULACIÓN AUTOMÁTICA (12 OPERACIONES - SOFTWARE FJ)
+2026-12-05 07:17:01 | INFO    | =================================================================
+2026-12-05 07:17:01 | INFO    | Ejecutando -> Op 1 - Registro válido cliente CLI-01
+2026-12-05 07:17:01 | ERROR   | Error al registrar cliente 'CLI-01': [ERR_DATO_INVALIDO] Ya existe un cliente registrado con el ID 'CLI-01'.
+2026-12-05 07:17:01 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] Ya existe un cliente registrado con el ID 'CLI-01'.
+2026-12-05 07:17:01 | INFO    | Ejecutando -> Op 2 - Registro válido cliente CLI-02
+2026-12-05 07:17:01 | ERROR   | Error al registrar cliente 'CLI-02': [ERR_DATO_INVALIDO] Ya existe un cliente registrado con el ID 'CLI-02'.
+2026-12-05 07:17:01 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] Ya existe un cliente registrado con el ID 'CLI-02'.
+2026-12-05 07:17:01 | INFO    | Ejecutando -> Op 3 - Error controlado: cliente con correo sin @ y teléfono inválido
+2026-12-05 07:17:01 | ERROR   | Error al registrar cliente 'CLI-03': [ERR_DATO_INVALIDO] El correo electrónico 'pedro.perez.sinarroba.com' no tiene un formato válido.
+2026-12-05 07:17:01 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] El correo electrónico 'pedro.perez.sinarroba.com' no tiene un formato válido.
+2026-12-05 07:17:01 | INFO    | Ejecutando -> Op 4 - Registro válido servicio sala SRV-01
+2026-12-05 07:17:01 | ERROR   | Error al agregar servicio 'SRV-01': [ERR_DATO_INVALIDO] Ya existe un servicio registrado con el ID 'SRV-01'.
+2026-12-05 07:17:01 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] Ya existe un servicio registrado con el ID 'SRV-01'.
+2026-12-05 07:17:01 | INFO    | Ejecutando -> Op 5 - Registro válido servicio alquiler equipos SRV-02
+2026-12-05 07:17:01 | ERROR   | Error al agregar servicio 'SRV-02': [ERR_DATO_INVALIDO] Ya existe un servicio registrado con el ID 'SRV-02'.
+2026-12-05 07:17:01 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] Ya existe un servicio registrado con el ID 'SRV-02'.
+2026-12-05 07:17:01 | INFO    | Ejecutando -> Op 6 - Registro válido servicio asesoría SRV-03
+2026-12-05 07:17:01 | ERROR   | Error al agregar servicio 'SRV-03': [ERR_DATO_INVALIDO] Ya existe un servicio registrado con el ID 'SRV-03'.
+2026-12-05 07:17:01 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] Ya existe un servicio registrado con el ID 'SRV-03'.
+2026-12-05 07:17:01 | INFO    | Ejecutando -> Op 7 - Error controlado: servicio con tarifa negativa
+2026-12-05 07:17:01 | ERROR   | Error al agregar servicio 'SRV-04': [ERR_DATO_INVALIDO] La tarifa base debe ser mayor que cero (recibido: -50000.0).
+2026-12-05 07:17:01 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] La tarifa base debe ser mayor que cero (recibido: -50000.0).
+2026-12-05 07:17:01 | INFO    | Ejecutando -> Op 8 - Reserva exitosa de sala SRV-01 por 6 horas con 10% descuento (RES-101)
+2026-12-05 07:17:01 | ERROR   | Error al crear/confirmar reserva 'RES-101': [ERR_DATO_INVALIDO] Ya existe una reserva con el ID 'RES-101'.
+2026-12-05 07:17:01 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] Ya existe una reserva con el ID 'RES-101'.
+2026-12-05 07:17:01 | INFO    | Ejecutando -> Op 9 - Error controlado: reservar sala SRV-01 ya ocupada
+2026-12-05 07:17:01 | ERROR   | Error al crear/confirmar reserva 'RES-102': [ERR_SERVICIO_NO_DISPONIBLE] El servicio 'SRV-01 - Sala Innovación Norte' no se encuentra disponible.
+2026-12-05 07:17:01 | INFO    | Excepción controlada correctamente en simulación (ServicioNoDisponibleError): [ERR_SERVICIO_NO_DISPONIBLE] El servicio 'SRV-01 - Sala Innovación Norte' no se encuentra disponible.
+2026-12-05 07:17:01 | INFO    | Ejecutando -> Op 10 - Error controlado: asesoría SRV-03 por 1 hora (mínimo 2 horas)
+2026-12-05 07:17:01 | ERROR   | Error al crear/confirmar reserva 'RES-103': [ERR_DATO_INVALIDO] La asesoría especializada requiere un mínimo de 2 horas (recibido: 1).
+2026-12-05 07:17:01 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] La asesoría especializada requiere un mínimo de 2 horas (recibido: 1).
+2026-12-05 07:17:01 | INFO    | Ejecutando -> Op 11 - Error controlado encadenado: reserva con descuento del 150%
+2026-12-05 07:17:01 | ERROR   | Error al crear/confirmar reserva 'RES-104': [ERR_CALCULO_INCONSISTENTE] Inconsistencia financiera al calcular el costo de 'SRV-02': El descuento debe estar entre 0% y 100% (recibido: 150.0%). | Causa original: El descuento debe estar entre 0% y 100% (recibido: 150.0%).
+2026-12-05 07:17:01 | INFO    | Excepción controlada correctamente en simulación (CalculoInconsistenteError): [ERR_CALCULO_INCONSISTENTE] Inconsistencia financiera al calcular el costo de 'SRV-02': El descuento debe estar entre 0% y 100% (recibido: 150.0%).
+2026-12-05 07:17:01 | INFO    | Ejecutando -> Op 12 - Reserva exitosa de asesoría (RES-105) y posterior cancelación
+2026-12-05 07:17:01 | ERROR   | Error al crear/confirmar reserva 'RES-105': [ERR_DATO_INVALIDO] Ya existe una reserva con el ID 'RES-105'.
+2026-12-05 07:17:01 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] Ya existe una reserva con el ID 'RES-105'.
+2026-12-05 07:17:01 | INFO    | =================================================================
+2026-12-05 07:17:01 | INFO    | FIN DE SIMULACIÓN | Exitosas: 0 | Errores controlados: 12
+2026-12-05 07:17:01 | INFO    | =================================================================
+2026-12-05 16:29:52 | INFO    | Aplicación gráfica Software FJ iniciada correctamente.
+2026-12-05 16:30:04 | INFO    | =================================================================
+2026-12-05 16:30:04 | INFO    | INICIO DE SIMULACIÓN AUTOMÁTICA (12 OPERACIONES - SOFTWARE FJ)
+2026-12-05 16:30:04 | INFO    | =================================================================
+2026-12-05 16:30:04 | INFO    | Ejecutando -> Op 1 - Registro válido cliente CLI-01
+2026-12-05 16:30:04 | INFO    | Cliente registrado exitosamente: Cliente [CLI-01] Laura Gómez | laura.gomez@softwarefj.com | Tel: 3104567890
+2026-12-05 16:30:04 | INFO    | Ejecutando -> Op 2 - Registro válido cliente CLI-02
+2026-12-05 16:30:04 | INFO    | Cliente registrado exitosamente: Cliente [CLI-02] Carlos Ramírez | carlos.ramirez@empresa.co | Tel: 3209876543
+2026-12-05 16:30:04 | INFO    | Ejecutando -> Op 3 - Error controlado: cliente con correo sin @ y teléfono inválido
+2026-12-05 16:30:04 | ERROR   | Error al registrar cliente 'CLI-03': [ERR_DATO_INVALIDO] El correo electrónico 'pedro.perez.sinarroba.com' no tiene un formato válido.
+2026-12-05 16:30:04 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] El correo electrónico 'pedro.perez.sinarroba.com' no tiene un formato válido.
+2026-12-05 16:30:04 | INFO    | Ejecutando -> Op 4 - Registro válido servicio sala SRV-01
+2026-12-05 16:30:04 | INFO    | Servicio agregado exitosamente: ReservaSala [SRV-01] Sala Innovación Norte | $85,000/hora | Capacidad: 20 personas | Disponible
+2026-12-05 16:30:04 | INFO    | Ejecutando -> Op 5 - Registro válido servicio alquiler equipos SRV-02
+2026-12-05 16:30:04 | INFO    | Servicio agregado exitosamente: AlquilerEquipo [SRV-02] Workstation Pro i9 | $120,000/día | Unidades: 3 (Seguro: $15,000) | Disponible
+2026-12-05 16:30:04 | INFO    | Ejecutando -> Op 6 - Registro válido servicio asesoría SRV-03
+2026-12-05 16:30:04 | INFO    | Servicio agregado exitosamente: AsesoriaEspecializada [SRV-03] Arquitectura Cloud & DevOps | $150,000/hora | Especialidad: Cloud Computing | Disponible
+2026-12-05 16:30:04 | INFO    | Ejecutando -> Op 7 - Error controlado: servicio con tarifa negativa
+2026-12-05 16:30:04 | ERROR   | Error al agregar servicio 'SRV-04': [ERR_DATO_INVALIDO] La tarifa base debe ser mayor que cero (recibido: -50000.0).
+2026-12-05 16:30:04 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] La tarifa base debe ser mayor que cero (recibido: -50000.0).
+2026-12-05 16:30:04 | INFO    | Ejecutando -> Op 8 - Reserva exitosa de sala SRV-01 por 6 horas con 10% descuento (RES-101)
+2026-12-05 16:30:04 | INFO    | Reserva confirmada exitosamente: Reserva [RES-101] Cliente: CLI-01 | Servicio: SRV-01 | Duración: 6 hora(s) | Total: $491,589.00 | Estado: CONFIRMADA
+2026-12-05 16:30:04 | INFO    | Ejecutando -> Op 9 - Error controlado: reservar sala SRV-01 ya ocupada
+2026-12-05 16:30:04 | ERROR   | Error al crear/confirmar reserva 'RES-102': [ERR_SERVICIO_NO_DISPONIBLE] El servicio 'SRV-01 - Sala Innovación Norte' no se encuentra disponible.
+2026-12-05 16:30:04 | INFO    | Excepción controlada correctamente en simulación (ServicioNoDisponibleError): [ERR_SERVICIO_NO_DISPONIBLE] El servicio 'SRV-01 - Sala Innovación Norte' no se encuentra disponible.
+2026-12-05 16:30:04 | INFO    | Ejecutando -> Op 10 - Error controlado: asesoría SRV-03 por 1 hora (mínimo 2 horas)
+2026-12-05 16:30:05 | ERROR   | Error al crear/confirmar reserva 'RES-103': [ERR_DATO_INVALIDO] La asesoría especializada requiere un mínimo de 2 horas (recibido: 1).
+2026-12-05 16:30:05 | INFO    | Excepción controlada correctamente en simulación (DatoInvalidoError): [ERR_DATO_INVALIDO] La asesoría especializada requiere un mínimo de 2 horas (recibido: 1).
+2026-12-05 16:30:05 | INFO    | Ejecutando -> Op 11 - Error controlado encadenado: reserva con descuento del 150%
+2026-12-05 16:30:05 | ERROR   | Error al crear/confirmar reserva 'RES-104': [ERR_CALCULO_INCONSISTENTE] Inconsistencia financiera al calcular el costo de 'SRV-02': El descuento debe estar entre 0% y 100% (recibido: 150.0%). | Causa original: El descuento debe estar entre 0% y 100% (recibido: 150.0%).
+2026-12-05 16:30:05 | INFO    | Excepción controlada correctamente en simulación (CalculoInconsistenteError): [ERR_CALCULO_INCONSISTENTE] Inconsistencia financiera al calcular el costo de 'SRV-02': El descuento debe estar entre 0% y 100% (recibido: 150.0%).
+2026-12-05 16:30:05 | INFO    | Ejecutando -> Op 12 - Reserva exitosa de asesoría (RES-105) y posterior cancelación
+2026-12-05 16:30:05 | INFO    | Reserva confirmada exitosamente: Reserva [RES-105] Cliente: CLI-02 | Servicio: SRV-03 | Duración: 3 hora(s) | Total: $508,725.00 | Estado: CONFIRMADA
+2026-12-05 16:30:05 | INFO    | Reserva cancelada exitosamente: Reserva [RES-105] Cliente: CLI-02 | Servicio: SRV-03 | Duración: 3 hora(s) | Total: $508,725.00 | Estado: CANCELADA (Servicio SRV-03 liberado)
+2026-12-05 16:30:05 | INFO    | =================================================================
+2026-12-05 16:30:05 | INFO    | FIN DE SIMULACIÓN | Exitosas: 7 | Errores controlados: 5
+2026-12-05 16:30:05 | INFO    | =================================================================
